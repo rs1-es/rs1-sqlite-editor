@@ -90,6 +90,42 @@ button.primary:hover:not(:disabled) { background: var(--primary-hover); color: #
 
 button:disabled { opacity: .5; cursor: not-allowed; }
 
+/* ---------- Language selector ---------- */
+
+#lang-select { position: relative; display: flex; }
+
+#btn-lang { display: inline-flex; align-items: center; gap: 4px; }
+
+#btn-lang svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+#lang-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  min-width: 130px;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
+}
+
+header #lang-menu button {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+}
+
+header #lang-menu button + button { border-top: 1px solid var(--border); }
+
+header #lang-menu button[aria-current]::after { content: '\2713'; }
+
 /* ---------- Accessibility ---------- */
 
 /* text for screen readers only */

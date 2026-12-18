@@ -323,7 +323,11 @@ export function t(key, ...args) {
   return s;
 }
 
-export function toggleLang() {
-  lang = lang === 'en' ? 'es' : 'en';
-  localStorage.setItem('rs1-lang', lang);
+/* Available languages, each named in its own language */
+export const languages = [{ code: 'en', name: 'English' }, { code: 'es', name: 'Español' }];
+
+export function setLang(code) {
+  if (!I18N[code]) return;
+  lang = code;
+  try { localStorage.setItem('rs1-lang', lang); } catch (e) { /* storage not available */ }
 }

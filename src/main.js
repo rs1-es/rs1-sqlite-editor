@@ -12,7 +12,8 @@ import './tabs.js';
 import './theme.js';
 import { fillFilterCols, renderBadge, renderRows } from './data-view.js';
 import { init, updateUnsavedIndicator } from './database.js';
-import { lang, t, toggleLang } from './i18n.js';
+import { lang, t } from './i18n.js';
+import { setupLangSelect, updateLangSelect } from './lang-select.js';
 import { renderHelp } from './help.js';
 import { renderSchema } from './schema.js';
 import { state } from './state.js';
@@ -30,9 +31,7 @@ function applyI18n() {
   document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
   // data-i18n-label: accessible name (aria-label) for controls with no visible text or just a symbol
   document.querySelectorAll('[data-i18n-label]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nLabel)); });
-  $('btn-lang').textContent = lang === 'en' ? 'ES' : 'EN';
-  // the accessible name must contain the visible text (WCAG 2.5.3)
-  $('btn-lang').setAttribute('aria-label', `${$('btn-lang').textContent} – ${t('langTooltip')}`);
+  updateLangSelect();
   renderStatus();
   renderHelp();
   updateUnsavedIndicator();
@@ -42,10 +41,6 @@ function applyI18n() {
   }
 }
 
-$('btn-lang').addEventListener('click', () => {
-  toggleLang();
-  applyI18n();
-});
-
+setupLangSelect(applyI18n);
 applyI18n();
 init();

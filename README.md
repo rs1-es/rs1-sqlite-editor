@@ -77,6 +77,7 @@ starts the local server described above.
 | `state.js` | Shared mutable state (`state.db`, `state.current`, `state.page`…) |
 | `util.js` | DOM and SQL-quoting helpers, constants |
 | `i18n.js` / `status.js` / `theme.js` | Translations, status bar, light/dark theme |
+| `lang-select.js` | Language selector (globe button and list of languages) |
 | `database.js` | Open, create and export databases, drag and drop, unsaved-changes warning |
 | `schema.js` / `tabs.js` | Table and view list in the sidebar, Data/SQL tabs |
 | `data-view.js` / `paging.js` | Table browser: rows, sorting, search, pagination |

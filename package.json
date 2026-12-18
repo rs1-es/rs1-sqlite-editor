@@ -9,7 +9,7 @@
     "build:js": "esbuild src/main.js --bundle --minify --format=iife --target=es2020 --outfile=app.min.js",
     "build:css": "cleancss -o styles.min.css styles.css",
     "serve": "python3 -m http.server 8000",
-    "test": "node tests/shortcuts.test.mjs"
+    "test": "node tests/shortcuts.test.mjs && node tests/lang-select.test.mjs"
   },
   "devDependencies": {
     "clean-css-cli": "^5.6.3",
