@@ -27,6 +27,10 @@ const errors = [];
 page.on('pageerror', e => errors.push(e.message));
 page.on('dialog', d => d.accept());   // the "New database" name prompt
 
+// Chromium opens a native save dialog with showSaveFilePicker, which a test cannot see: remove it so the app
+// takes its normal download path (src/save.js)
+await page.addInitScript(() => { delete window.showSaveFilePicker; });
+
 let failed = 0;
 const check = (name, ok) => { console.log(ok ? 'PASS' : 'FAIL', name); if (!ok) failed++; };
 const happens = (event, ms = 1500) => page.waitForEvent(event, { timeout: ms }).then(() => true, () => false);
